@@ -44,17 +44,37 @@ summary{cursor:pointer;font-weight:bold}
 details p{margin:14px 0 0}
 footer{border-top:1px solid var(--line);flex-wrap:wrap}
 @media(max-width:760px){.hero,.review,.help{grid-template-columns:1fr;gap:36px}.review figure{order:1}.phone{max-width:255px;border-radius:21px}nav{font-size:15px}.brand{font-size:21px}.brand img{width:34px;height:34px}header{flex-wrap:wrap;padding:15px 0}h1{font-size:clamp(43px,10vw,68px)}}
+
+.availability{display:inline-block;margin:14px 8px;font-size:16px}
+.lookup{background:#1a3931}
+.example{border-left:3px solid var(--lime);padding-left:clamp(18px,3vw,44px)}
+.example strong{color:var(--lime);font-size:clamp(26px,3vw,42px);letter-spacing:-.03em}
+.example small{display:block;color:var(--muted)}
+.lookup code{color:var(--lime);overflow-wrap:anywhere}
+.lookup details{margin-top:18px}
+.lookup .review{padding-block:52px}
+.hero>*,.review>*,.help>*{min-width:0}
+@media(min-width:761px){h1{font-size:min(5.65vw,82px)}}
 </style>
-<header class="wrap"><div class="brand"><img src="icon.png" width="42" height="42" alt="">HiWay</div><nav><a href="#features">Features</a><a href="#help">Help</a><a href="https://sites.google.com/view/hiway-anpr-privacy">Privacy</a></nav></header>
+<header class="wrap"><div class="brand"><img src="icon.png" width="42" height="42" alt="">HiWay</div><nav><a href="#lookup">Use cases</a><a href="#help">Help</a><a href="https://sites.google.com/view/hiway-anpr-privacy">Privacy</a></nav></header>
 <main>
 <section class="wrap hero">
 <div><div class="switch" role="navigation" aria-label="Choose edition"><a href="./" aria-current="page">Lebanon</a><a href="australia.html">Australia</a></div>
 <h1>Read <em>Lebanese</em><br>plates offline.</h1>
-<p>HiWay turns your Android phone or tablet into a plate reader and dashcam. Scan live traffic or review a saved video frame by frame.</p>
+<p>Log vehicle arrivals without retyping plate numbers. HiWay reads plates on your Android phone or tablet and can forward each saved capture to your vehicle lookup API.</p>
 <p>Choose a profile for modern plates or the bilingual 1998 series. Check the small letter code alongside the digits in the saved image.</p>
-<a class="cta" href="mailto:hiwayapp@majed.xyz?subject=HiWay%20Lebanon%20availability">Ask about availability ↗</a></div>
+<a class="cta" href="#lookup">See a vehicle lookup ↓</a> <a class="availability" href="mailto:hiwayapp@majed.xyz?subject=HiWay%20Lebanon%20availability">Ask about availability</a></div>
 <figure><div class="scene"><img class="road" src="lebanon0.webp" alt=""><img class="phone" src="lebanon1.webp" alt="HiWay camera view with a sample Lebanese plate"></div><figcaption>HiWay · Lebanon edition · Sample capture</figcaption></figure>
 </section>
+<section id="lookup" class="lookup"><div class="wrap review">
+<div><h2>Find the vehicle in your own records.</h2>
+<p>Pair HiWay with your HTTPS webhook and enable sync. When HiWay saves a plate, it sends a signed event to your server. Your server can then query a vehicle database you’re authorised to use and display the match on your dashboard.</p>
+<details><summary>What does my API receive?</summary><p>The <code>plate.captured</code> event includes the plate, capture time, confidence and vehicle thumbnail. It can also include a plate crop, country, region and saved coordinates. Verify the signature and use <code>delivery_id</code> to avoid processing retries twice. Acknowledge receipt with <code>received: true</code> and the same delivery ID.</p></details></div>
+<div class="example"><small>Example · Fleet depot arrival</small><strong>B 123456 · Lebanon</strong>
+<p>Your API matches the plate and jurisdiction to Van 14. The dispatcher sees its assigned route and arrival time alongside the capture photo. If the region is missing or the match is uncertain, staff check the photo.</p>
+<h3>Visitor parking</h3><p>Compare an arrival with today’s bookings so reception can confirm the reservation or review an unmatched plate.</p>
+<h3>Incident review</h3><p>Browse a saved session for the vehicle and use its timestamp to locate the relevant dashcam footage. This works without a lookup server.</p>
+</div></div></section>
 <section class="light" id="features"><div class="wrap review">
 <figure><img class="tablet" loading="lazy" src="lebanon2.webp" alt="Tablet view showing the plate crop above the original vehicle image"><figcaption>Sample event on an Android tablet</figcaption></figure>
 <div><h2>Check the plate against the photo.</h2>
